@@ -4,7 +4,7 @@ Please ensure you have a basic idea about [[scene]] section before you read this
 
 You can also check built-in presets in `ponder/function/builtin_preset/scene/`.
 
-## Available APIs {#avaiable-apis}
+## Available APIs
 
 ### idle
 
