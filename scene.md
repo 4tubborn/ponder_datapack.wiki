@@ -10,7 +10,7 @@ The scene is recommended to start at `0,0,0` , and extend along `+x` `+y` `+z`.
 
 All scenes are stored in `ponder:index scene` command storage, as a list. You can register a new scene with a custom *scene_id*. Within the list, call APIs to play the scene enclosed by `{}`. The datapack will execute each compound sequentially。
 
-Here is an example. You can check avaiable APIs [[api|here]].
+Here is an example. You can check avaiable APIs [[here|api]].
 ```snbt
 data modify storage ponder:index scene."end_rod" set value [\
     [\
