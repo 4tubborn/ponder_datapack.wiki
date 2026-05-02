@@ -251,7 +251,7 @@ E.G.: Suppose there is only a villager in the scene. Modify it to be a baby vill
 
 Run any command.
 
-- `run` : Command
+- `run` _string_ : Command.
 
 ### rotata_camera_y
 
@@ -259,7 +259,7 @@ Rotate player around y axis with interpolation.
 
 Warning: This type cannot work togehter with [`rotate_camera_x`](#rotate_camera_x).
 
-- `angle` : the degree that player will rotate, in degrees.
+- `angle` _int_ : The degree that player will rotate, in degrees.
 
 ## rotate_camera_x
 
@@ -267,4 +267,4 @@ Rotate player around x axis with interpolation.
 
 Warning: This type cannot work togehter with [`rotate_camera_y`](#rotate_camera_y).
 
-- `angle` : the degree that player will rotate, in degrees.
+- `angle _int_` : The degree that player will rotate, in degrees.
