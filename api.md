@@ -147,8 +147,10 @@ Show text, which is always facing to player.
 - `text` _text component_ : The text will show.
 - (Optional) `duration` : (Default: 30) Ticks that the text will remain.
 - (Optional) `mode` (offset|top_right) : (Default: offset)
+
  If mode is *offset* :
 - `x` , `y` , `z` _unsigned int_ : The position defines the world position, influencing the visual position in player's view.
+
  If mode is *top_right* :
 * The text will appear at top right in player's view.
 
@@ -196,14 +198,26 @@ Show control icons, which are always facing to player.
 - (Optional) `left_click` _bool_ : (Default: false) Whether show left click icon.
 - (Optional) `sprite` _string_ : (Default: not display) Show a sprite, defined as the path of sprite.
 
+E.G.: Show right click, middle click, left click icons and a glass, which is a block sprite.
+```snbt
+{
+    type:"show_control",
+    x:1,y:2,z:2,
+    right_click:true,
+    middle_click:true,
+    left_click:true,
+    sprite:"block/glass"
+}
+```
+
 ### create_item_entity
 
 Summon a item entity.
 
-Tip: Summoned item entity will have "ponder.summoned_entity" tag.
+Tip: Summoned item entity will have `ponder.summoned_entity` tag.
 
 - `x` , `y` , `z` _unsigned int_ : The position where the item entity will summon.
-- `item` {} : item stack
+- `item` {} : Item stack
   - `id` : Item ID.
   - (Optional) `count` : (Default: 1) Count of item.
   - (Optional) `components` : Item components. 
@@ -212,7 +226,7 @@ Tip: Summoned item entity will have "ponder.summoned_entity" tag.
 
 Summon an entity.
 
-Tip: Summoned entity will have "ponder.summoned_entity" tag.
+Tip: Summoned entity will have `ponder.summoned_entity` tag.
 
 - `x` , `y` , `z` _unsigned int_ : The position where the item will summon.
 - `id` : Entity ID.
@@ -247,6 +261,7 @@ E.G.: Suppose there is only a villager in the scene. Modify it to be a baby vill
     selector:"@n[type=villager,distance=0..]",operation:"Age set value -24000"
 }
 ```
+
 ### run_command
 
 Run any command.
