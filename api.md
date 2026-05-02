@@ -261,7 +261,7 @@ Warning: This type cannot work togehter with [`rotate_camera_x`](#rotate_camera_
 
 - `angle` _int_ : The degree that player will rotate, in degrees.
 
-## rotate_camera_x
+### rotate_camera_x
 
 Rotate player around x axis with interpolation.
 
