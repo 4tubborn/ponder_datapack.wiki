@@ -1,5 +1,5 @@
-# Welcome to the ponder_datapack wiki!
+# Welcome to the Ponder Datapack wiki!
 
 Here you can learn how to use Ponder Datapack to build scenes!
 
-**Browse pages on sidebar.**
+**Start to read [[scene]] section.**
