@@ -85,7 +85,7 @@ Show all blocks at once set by *set_block* and *set_blocks* with animation , and
 
 Hide and remove selected blocks at once with animation.
 
-* Tip: the animation will remain 7 ticks, and during animation, the block is technically already removed.
+> Tip: the animation will remain 7 ticks, and during animation, the block is technically already removed.
 
 - `blocks` []:
   - {}:
@@ -94,6 +94,7 @@ Hide and remove selected blocks at once with animation.
   * The direction of animation (the direction that blocks will go to).
 
 E.G.: Hide block at `2,1,1` with animation going downward.
+
 ```snbt
 {
     type:"hide_section",
@@ -110,10 +111,13 @@ Directly modify or set a single block in the world without any animation.
 
 - `x` , `y` , `z` _unsigned int_ : The position where the block will be modified.
 - `block` _string_ :
-    * \<block_id\>[\<block_properties\>]{\<block_entity\>} The format is the same as arguments after `setblock ~ ~ ~ `.
+
+  * \<block_id\>[\<block_properties\>]{\<block_entity\>} The format is the same as arguments after `setblock ~ ~ ~ `.
+
 - `show_particle` _bool_ : (Default: false) Whether show breaking particles.
 
 E.G.: Modify block at `1,1,1` to a upper half of oak door, showing breaking particles.
+
 ```snbt
 {
     type:"modify_block",
@@ -132,6 +136,7 @@ Modify a single block entity.
 - `show_particle` _bool_ : (Default: false) Whether show breaking particles.
 
 E.G. Suppose there is a oak shelf at `1,1,1`. Modify its first slot to be a music disc, without showing breaking particles.
+
 ```snbt
 {
     type:"modify_tile_nbt",
@@ -149,9 +154,11 @@ Show text, which is always facing to player.
 - (Optional) `mode` (offset|top_right) : (Default: offset)
 
  If mode is *offset* :
+
 - `x` , `y` , `z` _unsigned int_ : The position defines the world position, influencing the visual position in player's view.
 
  If mode is *top_right* :
+
 * The text will appear at top right in player's view.
 
 ```snbt
@@ -179,13 +186,18 @@ Show a cuboid outline.
 * Tip: Outline does not necessarily align to the block grid.
 
 - `x` , `y` , `z` _unsigned int_ : The position where the outline will show.
+
 - (Optional) `scale` : (Default: [1,1,1], no stretching)
+
 * [\<x\>,\<y\>,\<z\>] Stretching multiplier.
+
 - (Optional) `duration` _unsigned int_ : (Default: 20) Ticks that outline will remain.
+
 - (Optional) `color` : (Default: 0, white)
-* Format (choose either): 
-    * an int value *R* <<16 + *G* <<8 + *B* , where 0 <= *R* , *G* , *B* <= 255.
-    * a list [*R* , *G* , *B*], where 0 <= *R* , *G* , *B* <= 1, float value.
+
+* Format (choose either):
+  * an int value *R* <<16 + *G* <<8 + *B* , where 0 <= *R* , *G* , *B* <= 255.
+  * a list [*R* , *G* , *B*], where 0 <= *R* , *G* , *B* <= 1, float value.
 
 ### show_control
 
@@ -199,6 +211,7 @@ Show control icons, which are always facing to player.
 - (Optional) `sprite` _string_ : (Default: not display) Show a sprite, defined as the path of sprite.
 
 E.G.: Show right click, middle click, left click icons and a glass, which is a block sprite.
+
 ```snbt
 {
     type:"show_control",
@@ -240,6 +253,7 @@ Remove an entity without dying animation.
 - `selector` : Target selector. The entity/entities will be removed.
 
 E.G.: Remove all entities, including item entities.
+
 ```snbt
 {
     type:"remove_entity",
@@ -255,6 +269,7 @@ Modify an entity's NBT.
 - `operation` _string_ : The format is the same as arguments after `data modify entity @s `.
 
 E.G.: Suppose there is only a villager in the scene. Modify it to be a baby villager.
+
 ```snbt
 {
     type:"modify_entity",
