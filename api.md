@@ -1,4 +1,11 @@
-# API
+# (Archived) API
+
+> [!WARNING]
+> **This document is archived as of v0.3.3.**
+> For newer versions, please directly check the `.mcdoc` files.
+
+> [!CAUTION]
+> Don't say I didn't tell you!
 
 Please ensure you have a basic idea about [[scene]] section before you read this section.
 
@@ -227,24 +234,24 @@ E.G.: Show right click, middle click, left click icons and a glass, which is a b
 
 Summon a item entity.
 
-Tip: Summoned item entity will have `ponder.summoned_entity` tag.
+>Tip: Summoned item entity will have `ponder.summoned_entity` tag.
 
 - `x` , `y` , `z` _unsigned int_ : The position where the item entity will summon.
 - `item` {} : Item stack
   - `id` : Item ID.
   - (Optional) `count` : (Default: 1) Count of item.
-  - (Optional) `components` : Item components. 
+  - (Optional) `components` : Item components.
 
 ### create_entity
 
 Summon an entity.
 
-Tip: Summoned entity will have `ponder.summoned_entity` tag.
+>Tip: Summoned entity will have `ponder.summoned_entity` tag.
 
 - `x` , `y` , `z` _unsigned int_ : The position where the item will summon.
 - `id` : Entity ID.
-- (Optional) `no_ai` : (Default: true) Contorl entity's NoAI NBT, having higher priority than `nbt`.
-- (Optional) `nbt` : Define entity's inital NBT.
+- (Optional) `no_ai` : (Default: true) Contorl entity's NoAI NBT, with higher priority than `nbt`.
+- (Optional) `nbt` : Define entity's initial NBT.
 
 ### remove_entity
 
@@ -268,7 +275,7 @@ Modify an entity's NBT.
 - `selector` : Target selector. The entity/entities will be modified.
 - `operation` _string_ : The format is the same as arguments after `data modify entity @s `.
 
-E.G.: Suppose there is only a villager in the scene. Modify it to be a baby villager.
+E.G.: Suppose there is only one villager in the scene. Modify it to be a baby villager.
 
 ```snbt
 {
@@ -283,18 +290,12 @@ Run any command.
 
 - `run` _string_ : Command.
 
-### rotata_camera_y
+### rotate_camera
 
-Rotate player around y axis with interpolation.
+Smoothly rotates the player camera around a center point.
 
-Warning: This type cannot work togehter with [`rotate_camera_x`](#rotate_camera_x).
+- `x` , `y` , `z` _float_ : The center of rotation.
+- `yaw` _float_ : Target yaw angle in degrees (rounded to 2 decimal places).
+- `pitch` _float_ : Target pitch angle in degrees (rounded to 2 decimal places).
 
-- `angle` _int_ : The degree that player will rotate, in degrees.
-
-### rotate_camera_x
-
-Rotate player around x axis with interpolation.
-
-Warning: This type cannot work togehter with [`rotate_camera_y`](#rotate_camera_y).
-
-- `angle _int_` : The degree that player will rotate, in degrees.
+>Note: the `rotate_camera` will override active `rotate_camera` process.

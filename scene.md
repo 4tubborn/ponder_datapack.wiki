@@ -2,15 +2,15 @@
 
 ## Overview
 
-The scene is technically in another dimension, and player is in spectator mode while spectating an entity.
+The scene is technically in a separate dimension where the player is set to spectator mode and spectates an anchor entity.
 
-The scene is recommended to start at `0,0,0` , and extend along `+x` `+y` `+z`.
+It is recommended to start building scenes at `0, 0, 0` and extend along the positive axes (`+x`, `+y`, `+z`).
 
 ## Registry
 
-All scenes are stored in `ponder:index scene` command storage, as a list. You can register a new scene with a custom *scene_id*. Within the list, call APIs to play the scene enclosed by `{}`. The datapack will execute each compound sequentially.
+All scenes are registered under the `ponder:index` command storage as Compounds containing action lists. You can register a new scene with a custom `<scene_id>`. Within the list, invoke APIs enclosed in `{}` to build the scene timeline. The datapack executes each action compound sequentially.
 
-Here is an example. You can check available APIs [[here|api]].
+Below is an example. Check available APIs in the .mcdoc files located in the `mcdoc/` folder
 
 ```mcfunction
 data modify storage ponder:index scene."end_rod" set value [\
@@ -18,7 +18,7 @@ data modify storage ponder:index scene."end_rod" set value [\
         {type:"show_base_plate_small"},\
         {type:"idle",duration:20},\
         {type:"set_blocks",blocks:[\
-            {x:3,y:1,z:1,block_state:{Name:"minecraft:observer",Properties:{facing:"west"}},state:"[facing=west]"},\
+            {pos:[3,1,1],block_state:{Name:"minecraft:observer",Properties:{facing:"west"}},state:"[facing=west]"},\
         ]},\
         {type:"show_section"},\
     ]\
@@ -27,16 +27,16 @@ data modify storage ponder:index scene."end_rod" set value [\
 
 ### Reload
 
-Add your function to function tag `#ponder:register/scene` to automatically load and reload.
+Add your registration function to the `#ponder:register/scene` function tag  to automatically load and reload.
 
 Set `#auto_save` in scoreboard `ponder.const` to `0` to disable automatically reload.
 
 ## Trigger
 
-Call the following function to play a scene, where `<scene_id>` needs to be **replaced** by an actual *scene_id*.
+Execute the following function to play a scene, replacing `<scene_id>` with your actual *scene_id*:
 
 ```mcfunction
 function ponder:process/init/scene {id:<scene_id>}
 ```
 
-The datapack provides a function tag `#ponder:item` that executes each tick, and you can add your function into this tag in order for continuously detection.
+The datapack provides a function tag `#ponder:item` that executes every tick. You can attach your custom logic to this tag to perform continuous trigger detection.
