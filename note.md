@@ -2,12 +2,12 @@
 
 ## Practices
 
-You can also check built-in presets in `ponder/function/builtin_preset/scene/`.
+You can also check built-in presets in `data/ponder/function/builtin_preset/scene/`.
 
 ### Show Blocks without Animation
 
-Use `modify_block` API.
+Use `modify_block` API with the block in `block` field.
 
 ### Remove Blocks without Animation
 
-Use `modify_block` API with `block:"air"`.
+Use `modify_block` API with `"minecraft:air"` in `block` field.
