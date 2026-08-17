@@ -6,6 +6,10 @@ The scene is technically in a separate dimension where the player is set to spec
 
 It is recommended to start building scenes at `0, 0, 0` and extend along the positive axes (`+x`, `+y`, `+z`).
 
+## Get Started
+
+Copy `mcdoc/` folder to your workspace for auto-completion.
+
 ## Registry
 
 All scenes are registered under the `ponder:index` command storage as Compounds containing action lists. You can register a new scene with a custom `<scene_id>`. Within the list, invoke APIs enclosed in `{}` to build the scene timeline. The datapack executes each action compound sequentially.
