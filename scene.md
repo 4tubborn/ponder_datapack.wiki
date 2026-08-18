@@ -8,7 +8,7 @@ It is recommended to start building scenes at `0, 0, 0` and extend along the pos
 
 ## Get Started
 
-Copy `mcdoc/` folder to your workspace for auto-completion.
+Copy `mcdoc/` folder to your workspace for auto-completion with *Datapack Helper Plus by Spyglass* extension installed on VSCode.
 
 ## Registry
 
